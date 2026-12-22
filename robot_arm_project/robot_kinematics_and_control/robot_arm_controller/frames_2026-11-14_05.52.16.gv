@@ -1,0 +1,19 @@
+digraph G {
+"shoulder_link" -> "arm2"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"rotating_base" -> "shoulder_link"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"wrist" -> "gripper_base"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"arm2" -> "wrist"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"left_gear" -> "left_finger"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"gripper_base" -> "left_gear"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"gripper_base" -> "left_link"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"right_gear" -> "right_finger"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"gripper_base" -> "right_gear"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"gripper_base" -> "right_link"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"fixed_base" -> "rotating_base"[label=" Broadcaster: default_authority\nAverage rate: 18.809\nBuffer length: 4.519\nMost recent transform: 1679.497\nOldest transform: 1674.978\n"];
+"world" -> "fixed_base"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"gripper_base" -> "tcp"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1794635536.9690735"[ shape=plaintext ] ;
+}->"world";
+}

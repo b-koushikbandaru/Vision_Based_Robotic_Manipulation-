@@ -1,0 +1,445 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="robotarm">
+  <link name="world"/>
+
+  <joint name="world_fixed_base" type="fixed">
+    <parent link="world"/>
+    <child link="fixed_base"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="fixed_base">
+    <inertial>
+      <origin xyz="0.00180366586374018 0.0382930273302071 0.000966795151554873" rpy="0 0 0" />
+      <mass value="0.0944234639290076" />
+      <inertia ixx="0.00012924208021142" ixy="-3.53083553413896E-06" ixz="2.03040204268838E-06" iyy="0.00020507851504309" iyz="1.17447212451277E-06" izz="0.000133775817068745" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/fixed_base.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.00784313725490196 0.23921568627451 0.823529411764706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/fixed_base.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="rotating_base">
+    <inertial>
+      <origin xyz="0.00791947013402452 0.0231327179196958 -0.00467112202575438" rpy="0 0 0" />
+      <mass value="0.0837945619903106" />
+      <inertia ixx="8.86071745760568E-05" ixy="-7.64217992080567E-06" ixz="1.45224212660008E-06" iyy="6.86009923279014E-05" iyz="1.0399977017263E-05" izz="6.2992038216182E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/rotating_base.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.00784313725490196 0.23921568627451 0.823529411764706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/rotating_base.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rotating_base_joint" type="continuous">
+    <origin xyz="0.00078825 -0.0013001 0.060432" rpy="1.5692 0.0016981 0.85681" />
+    <parent link="fixed_base" />
+    <child link="rotating_base" />
+    <axis xyz="0 1 0" />
+    <limit effort="10" velocity="1.0" />
+  </joint>
+  <link name="shoulder_link">
+    <inertial>
+      <origin xyz="-6.56589919309503E-08 -0.0599999471082837 -0.00381793832505111" rpy="0 0 0" />
+      <mass value="0.0642805052047024" />
+      <inertia ixx="0.00010383446762948" ixy="-2.16132094111378E-10" ixz="2.24889056114647E-11" iyy="9.28983708859303E-06" iyz="2.0947665595701E-11" izz="0.000108707127899741" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/shoulder_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.00784313725490196 0.23921568627451 0.823529411764706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/shoulder_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="shoulder_joint" type="revolute">
+    <origin xyz="0 0.040271 -0.01391" rpy="1.5708 -1.268 1.5708" />
+    <parent link="rotating_base" />
+    <child link="shoulder_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1.0" />
+  </joint>
+  <link name="arm2">
+    <inertial>
+      <origin xyz="0.0425503335702414 -3.24977623123446E-05 0.00985960027950256" rpy="0 0 0" />
+      <mass value="0.0459546242530605" />
+      <inertia ixx="8.39981448690485E-06" ixy="6.83448584832228E-08" ixz="6.35966529252582E-07" iyy="4.95134547600608E-05" iyz="-3.9663761353604E-10" izz="5.25024302788812E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/arm2.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.00784313725490196 0.23921568627451 0.823529411764706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/arm2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="arm2_joint" type="revolute">
+    <origin xyz="0 -0.12 0" rpy="0 0 -2.8811" />
+    <parent link="shoulder_link" />
+    <child link="arm2" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1.0" />
+  </joint>
+  <link name="wrist">
+    <inertial>
+      <origin xyz="-0.00502404869453826 0.00583755398953834 0.0355232126667331" rpy="0 0 0" />
+      <mass value="0.015824675873842" />
+      <inertia ixx="3.69448193764887E-06" ixy="-2.19662023726727E-09" ixz="-6.87165227551445E-09" iyy="4.92947132088775E-06" iyz="-3.85479704622619E-07" izz="2.46497809644442E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/wrist.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.690196078431373 0.509803921568627 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/wrist.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="wrist_joint" type="revolute">
+    <origin xyz="0.073913 0.0054 0.0095" rpy="-1.5708 0.082037 -1.5708" />
+    <parent link="arm2" />
+    <child link="wrist" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="5" velocity="1.0" />
+  </joint>
+  <link name="gripper_base">
+    <inertial>
+      <origin xyz="-0.00981618612754384 -0.00767032947840018 0.02481191990363" rpy="0 0 0" />
+      <mass value="0.0159086831676781" />
+      <inertia ixx="7.18937192189004E-06" ixy="3.97681668141311E-07" ixz="-1.79136349506299E-06" iyy="8.93591981605144E-06" iyz="1.31557591120219E-06" izz="3.27279578325209E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/gripper_base.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.690196078431373 0.509803921568627 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/gripper_base.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="gripper_base_joint" type="revolute">
+    <origin xyz="-0.005 0 0.041337" rpy="-0.64473 0 -1.5708" />
+    <parent link="wrist" />
+    <child link="gripper_base" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.57" upper="1.57" effort="5" velocity="1.0" />
+  </joint>
+  <!-- Tool Center Point: midpoint between open gripper fingertips -->
+  <link name="tcp"/>
+
+  <joint name="gripper_tcp_joint" type="fixed">
+    <parent link="gripper_base"/>
+    <child link="tcp"/>
+    <origin xyz="-0.01205 -0.01021 0.12074" rpy="0 0 0"/>
+  </joint>
+
+  <link name="right_link">
+    <inertial>
+      <origin xyz="0.0155052956 -1.60992315e-06 0.0172064015" rpy="9.28490384e-23 -8.69098003e-23 -5.1505409e-17" />
+      <mass value="0.000819182765433025" />
+      <inertia ixx="3.68685214029104E-09" ixy="1.72673952870445E-23" ixz="5.16987882845642E-24" iyy="1.07882092082123E-07" iyz="6.61744490042422E-24" izz="1.09384456847926E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0494312734 -0.0307497838 1.12950263e-07" rpy="9.28490384e-23 -8.69098003e-23 -5.1505409e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/right_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0494312734 -0.0307497838 1.12950263e-07" rpy="9.28490384e-23 -8.69098003e-23 -5.1505409e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/right_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_link_joint" type="revolute">
+    <origin xyz="-0.005 0 0.058" rpy="1.5708 -1.1003 0" />
+    <parent link="gripper_base" />
+    <child link="right_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="2" velocity="1.0" />
+    <mimic joint="left_gear_joint" multiplier="0.9863" offset="0" />
+  </joint>
+  <link name="right_gear">
+    <inertial>
+      <origin xyz="0.00554812828 0.000583572844 0.0202063387" rpy="1.78086452e-22 -3.18768513e-22 -7.97075863e-17" />
+      <mass value="0.00645515105378561" />
+      <inertia ixx="2.70280135954047E-07" ixy="2.08684887266983E-08" ixz="-4.16899028726726E-22" iyy="9.67011982791071E-07" iyz="-3.97046694025453E-23" izz="1.12970626784869E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0356705625 -0.0136682468 5.02062737e-08" rpy="1.78086452e-22 -3.18768513e-22 -7.97075863e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/right_gear.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.00784313725490196 0.23921568627451 0.823529411764706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0356705625 -0.0136682468 5.02062737e-08" rpy="1.78086452e-22 -3.18768513e-22 -7.97075863e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/right_gear.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_gear_joint" type="revolute">
+    <origin xyz="0.0039 0 0.038" rpy="1.5708 -1.1026 0" />
+    <parent link="gripper_base" />
+    <child link="right_gear" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="2" velocity="1.0" />
+    <mimic joint="left_gear_joint" multiplier="1" offset="0" />
+  </joint>
+  <link name="right_finger">
+    <inertial>
+      <origin xyz="0.0244800214 0.00316776619 -0.010206011" rpy="-6.2045724e-25 -5.75495051e-22 -2.91925175e-17" />
+      <mass value="0.00559870805658959" />
+      <inertia ixx="1.59840578907222E-07" ixy="-2.99843020547654E-07" ixz="3.42573867941722E-14" iyy="1.5752078892232E-06" iyz="3.23764280164658E-14" izz="1.64173649448579E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0523313711 -0.0438792944 2.77909741e-07" rpy="-6.2045724e-25 -5.75495051e-22 -2.91925175e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/right_finger.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.690196078431373 0.509803921568627 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0523313711 -0.0438792944 2.77909741e-07" rpy="-6.2045724e-25 -5.75495051e-22 -2.91925175e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/right_finger.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_finger_joint" type="revolute">
+    <origin xyz="0.0307462269 5.69140729e-06 5.76071913e-09" rpy="-3.14158531 -4.2951232e-22 0.87589" />
+    <parent link="right_gear" />
+    <child link="right_finger" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.57" upper="1.57" effort="2" velocity="1.0" />
+    <mimic joint="left_gear_joint" multiplier="-1.0092" offset="0" />
+  </joint>
+  <link name="left_gear">
+    <inertial>
+      <origin xyz="0.00554981374 0.000580532366 -0.0202062062" rpy="3.03922589e-22 -1.33668792e-22 1.68099867e-17" />
+      <mass value="0.0064551510537856" />
+      <inertia ixx="2.70280135954047E-07" ixy="2.08684887266983E-08" ixz="1.55096364853693E-22" iyy="9.67011982791071E-07" iyz="-1.58818677610181E-22" izz="1.12970626784869E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0311907206 -0.0217086546 8.23556627e-08" rpy="3.03922589e-22 -1.33668792e-22 1.68099867e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/left_gear.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.00784313725490196 0.23921568627451 0.823529411764706 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0311907206 -0.0217086546 8.23556627e-08" rpy="3.03922589e-22 -1.33668792e-22 1.68099867e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/left_gear.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_gear_joint" type="revolute">
+    <origin xyz="-0.023 0 0.038" rpy="1.5708 -0.97213 -3.14158531" />
+    <parent link="gripper_base" />
+    <child link="left_gear" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="2" velocity="1.0" />
+  </joint>
+  <link name="left_finger">
+    <inertial>
+      <origin xyz="0.0244831777 0.00316394451 0.010206623" rpy="3.14379143e-21 2.21542076e-22 3.5925549e-17" />
+      <mass value="0.0055987076762763" />
+      <inertia ixx="1.59840512523093E-07" ixy="-2.99842990482866E-07" ixz="-7.1244360607217E-14" iyy="1.57520798758672E-06" iyz="-1.65414209503562E-14" izz="1.64173653115979E-06" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0525493558 -0.0393222823 3.33843162e-07" rpy="3.14379143e-21 2.21542076e-22 3.5925549e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/left_finger.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.690196078431373 0.509803921568627 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0525493558 -0.0393222823 3.33843162e-07" rpy="3.14379143e-21 2.21542076e-22 3.5925549e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/left_finger.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_finger_joint" type="revolute">
+    <origin xyz="0.0307488032 -2.15622591e-06 1.27321209e-07" rpy="-3.14158531 -6.14767327e-22 0.97948" />
+    <parent link="left_gear" />
+    <child link="left_finger" />
+    <axis xyz="0 0 -1" />
+    <limit lower="-1.57" upper="1.57" effort="2" velocity="1.0" />
+    <mimic joint="left_gear_joint" multiplier="-0.9751" offset="0" />
+  </joint>
+  <link name="left_link">
+    <inertial>
+      <origin xyz="0.0155024195 -3.26511251e-06 0.0172064707" rpy="-2.24134988e-22 -6.03026867e-22 6.3502122e-17" />
+      <mass value="0.000819182765433026" />
+      <inertia ixx="3.68685214029103E-09" ixy="1.73449434694713E-23" ixz="1.04034117899882E-22" iyy="1.07882092082122E-07" iyz="-6.61744490042422E-24" izz="1.09384456847925E-07" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.0566107816 0.0196015155 1.8219654e-07" rpy="-2.24134988e-22 -6.03026867e-22 6.3502122e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/left_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.0566107816 0.0196015155 1.8219654e-07" rpy="-2.24134988e-22 -6.03026867e-22 6.3502122e-17" />
+      <geometry>
+        <mesh filename="package://robot_arm_gazebo/meshes/left_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_link_joint" type="revolute">
+    <origin xyz="-0.015 0 0.058" rpy="-1.5708 -0.98439 -3.14158531" />
+    <parent link="gripper_base" />
+    <child link="left_link" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="2" velocity="1.0" />
+    <mimic joint="left_gear_joint" multiplier="-1.0026" offset="0" />
+  </joint>
+  <ros2_control name="RobotArmSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+
+    <!-- Six independently controlled joints -->
+
+    <joint name="rotating_base_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="shoulder_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="arm2_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="wrist_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="gripper_base_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="left_gear_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <!-- Mimic joints: state interfaces only -->
+
+    <joint name="right_link_joint">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="right_gear_joint">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="right_finger_joint">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="left_finger_joint">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="left_link_joint">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+  </ros2_control>
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so"
+            name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+
+      <parameters>$(find robot_arm_gazebo)/config/ros2_controllers.yaml</parameters>
+
+    </plugin>
+  </gazebo>
+</robot>
